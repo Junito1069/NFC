@@ -9,6 +9,7 @@ import Pricing from './components/Pricing'
 import FAQ from './components/FAQ'
 import Footer from './components/Footer'
 import PreviewModal from './components/PreviewModal'
+import RestaurantNfc from './components/RestaurantNfc'
 
 function App() {
   const [preview, setPreview] = useState(null)
@@ -19,6 +20,7 @@ function App() {
       <main>
         <Hero />
         <NFCSimulator onPreview={setPreview} />
+        <RestaurantNfc />
         <HowItWorks />
         <Benefits />
         <Pricing />

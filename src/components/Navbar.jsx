@@ -6,6 +6,7 @@ export default function Navbar() {
         <strong>JBMweb</strong>
       </a>
       <div className="nav-links">
+        <a className="nav-restaurant-link" href="#restaurant-nfc">Restaurant NFC</a>
         <a href="#simulador">Probar NFC</a>
         <a href="#ofertas" className="nav-cta">Tarjeta personalizada</a>
       </div>
