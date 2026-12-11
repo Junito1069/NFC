@@ -1,12 +1,11 @@
-import { Globe, Camera, MapPin, MessageCircle, Music2, ClipboardList } from 'lucide-react'
-import { profileLinks } from '../data/profile'
+import { Globe, MapPin, ClipboardList } from 'lucide-react'
+import { profileConfig, profileLinks } from '../data/profile'
+import BrandIcon from './BrandIcon'
 
 export default function DigitalProfile({ onInteract }) {
   const icons = {
-    instagram: Camera,
     pin: MapPin,
     globe: Globe,
-    message: MessageCircle,
     form: ClipboardList,
   }
 
@@ -21,19 +20,28 @@ export default function DigitalProfile({ onInteract }) {
         </div>
       </div>
       <div className="profile-socials" aria-label="Redes sociales">
-        <button type="button" onClick={() => onInteract({ id: 'instagram', label: 'Instagram' })} aria-label="Abrir demostración de Instagram"><Camera size={17} /></button>
-        <button type="button" onClick={() => onInteract({ id: 'tiktok', label: 'TikTok' })} aria-label="Abrir demostración de TikTok"><Music2 size={17} /></button>
+        <a href={profileConfig.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de JBMweb"><BrandIcon name="instagram" size={17} /></a>
+        <a href={profileConfig.tiktok.url} target="_blank" rel="noopener noreferrer" aria-label="Abrir TikTok de JBMweb"><BrandIcon name="tiktok" size={17} /></a>
       </div>
       <div className="profile-links">
         {profileLinks.map((link) => {
           const Icon = icons[link.icon]
-          return (
-            <button type="button" className="profile-link" key={link.id} onClick={() => onInteract(link)}>
-              <span className="profile-link-icon"><Icon size={18} /></span>
+          const content = (
+            <>
+              <span className="profile-link-icon">{link.icon === 'instagram' || link.icon === 'whatsapp' ? <BrandIcon name={link.icon} size={18} /> : <Icon size={18} />}</span>
               <span>
                 <strong>{link.label}</strong>
                 <small>{link.text}</small>
               </span>
+            </>
+          )
+          return link.url ? (
+            <a className="profile-link" key={link.id} href={link.url} target="_blank" rel="noopener noreferrer">
+              {content}
+            </a>
+          ) : (
+            <button type="button" className="profile-link" key={link.id} onClick={() => onInteract(link)}>
+              {content}
             </button>
           )
         })}

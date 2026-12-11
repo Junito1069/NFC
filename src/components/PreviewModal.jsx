@@ -2,6 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ExternalLink, X } from 'lucide-react'
 
 export default function PreviewModal({ item, onClose }) {
+  const message = item?.url
+    ? 'Se abriría el destino configurado.'
+    : 'Este destino aún no está configurado. No se ha abierto ningún enlace.'
+
   return (
     <AnimatePresence>
       {item && (
@@ -11,7 +15,7 @@ export default function PreviewModal({ item, onClose }) {
             <div className="preview-icon"><ExternalLink size={24} /></div>
             <p className="eyebrow">Vista de demostración</p>
             <h3 id="preview-title">{item.label || item.title || 'Demostración de acceso'}</h3>
-            <p>Esta vista es una demostración visual. No se ha enviado ningún mensaje ni se ha realizado una acción externa.</p>
+            <p>{message}</p>
             {item.price && <strong className="modal-price">{item.price}</strong>}
           </motion.div>
         </motion.div>

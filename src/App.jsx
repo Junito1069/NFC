@@ -21,10 +21,10 @@ function App() {
         <NFCSimulator onPreview={setPreview} />
         <HowItWorks />
         <Benefits />
-        <Pricing onContact={setPreview} />
+        <Pricing />
         <FAQ />
       </main>
-      <Footer onContact={setPreview} />
+      <Footer />
       <PreviewModal item={preview} onClose={() => setPreview(null)} />
     </>
   )

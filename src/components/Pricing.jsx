@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react'
+import { profileConfig } from '../data/profile'
 
-export default function Pricing({ onContact }) {
+export default function Pricing() {
   const offers = [
     {
       price: 'RD$2,500',
@@ -28,9 +29,9 @@ export default function Pricing({ onContact }) {
             <ul>
               {offer.items.map((item) => <li key={item}><Check size={16} /> {item}</li>)}
             </ul>
-            <button type="button" className={index === 0 ? 'primary-button' : 'secondary-button'} onClick={() => onContact(offer)}>
+            <a className={`offer-button ${index === 0 ? 'primary-button' : 'secondary-button'}`} href={profileConfig.whatsapp.url} target="_blank" rel="noopener noreferrer">
               QUIERO MI TARJETA NFC <ArrowRight size={17} />
-            </button>
+            </a>
           </article>
         ))}
       </div>
